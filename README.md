@@ -159,3 +159,4 @@ git pull
 | Forecast says the features are too old | Run commands 1–3 again, then command 4 |
 
 **Team rule:** never share `.env`, your token or your connection string in chat or in screenshots.
+# weather-forecast-dm
