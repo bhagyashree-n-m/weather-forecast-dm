@@ -8,9 +8,11 @@ load_dotenv()
 
 
 def get_engine():
-    url = os.getenv("NEON_DB_URL")
+    url = os.getenv("NEON_DB_URL") or os.getenv("DB_URL")
     if not url:
-        raise RuntimeError("NEON_DB_URL is not set (check .env or GitHub Secrets)")
+        raise RuntimeError(
+            "Database URL is not set (expected NEON_DB_URL; DB_URL is also accepted for backward compatibility)"
+        )
     # SQLAlchemy 2.1 defaults to the psycopg (v3) driver; force psycopg2
     if url.startswith("postgresql://"):
         url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
